@@ -1,0 +1,11 @@
+﻿  61525C15Proj0201.cpp
+D:\study\Code\Project1\61525C15Proj0201.cpp(6,2): error C2065: “cout”: 未声明的标识符
+D:\study\Code\Project1\61525C15Proj0201.cpp(7,2): error C2065: “cin”: 未声明的标识符
+D:\study\Code\Project1\61525C15Proj0201.cpp(11,2): error C2065: “cout”: 未声明的标识符
+D:\study\Code\Project1\61525C15Proj0201.cpp(11,39): error C2065: “endl”: 未声明的标识符
+  源.cpp
+D:\study\Code\Project1\源.cpp(5,6): error C2059: 语法错误:“)”
+D:\study\Code\Project1\源.cpp(5,8): error C2143: 语法错误: 缺少“;”(在“{”的前面)
+D:\study\Code\Project1\源.cpp(5,8): error C2447: “{”: 缺少函数标题(是否是老式的形式表?)
+D:\study\Code\Project1\源.cpp(14,1): error C1004: 发现意外的文件尾
+  正在生成代码...

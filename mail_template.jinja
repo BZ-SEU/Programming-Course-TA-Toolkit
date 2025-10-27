@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .score-summary {
+            background-color: #e8f5e8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .score-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .score-table th, .score-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .score-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .comment-section {
+            background-color: #fff8dc;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffa500;
+        }
+        .footer {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>{{ homework_name }} - 作业反馈</h2>
+        <p>{{ student_name }} 同学，您好！</p>
+        <p>这是您本次作业的批改结果，如有疑问请联系助教。</p>
+    </div>
+    
+    <div class="score-summary">
+        <h3>总体评分</h3>
+        <p><strong>总分：{{ total_score }} / {{ max_total }}</strong></p>
+        <p><strong>得分率：{{ score_rate }}%</strong></p>
+    </div>
+    
+    <div>
+        <h3>详细分数</h3>
+        <table class="score-table">
+            <thead>
+                <tr>
+                    <th>题目/项目</th>
+                    <th>得分</th>
+                    <th>满分</th>
+                    <th>得分率</th>
+                    {% if class_averages %}
+                    <th>班级平均得分率</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for subject, score_info in scores.items() %}
+                <tr>
+                    <td>{{ subject }}</td>
+                    <td>{{ score_info.score }}</td>
+                    <td>{{ score_info.max_score }}</td>
+                    <td>{{ "%.1f"|format((score_info.score / score_info.max_score * 100) if score_info.max_score > 0 else 0) }}%</td>
+                    {% if class_averages and class_averages.subjects[subject] %}
+                    <td>{{ "%.1f"|format(class_averages.subjects[subject].avg_rate) }}%</td>
+                    {% elif class_averages %}
+                    <td>-</td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+                {% if class_averages %}
+                <tr style="border-top: 2px solid #007acc; background-color: #f8f9fa; font-weight: bold;">
+                    <td>总分</td>
+                    <td>{{ total_score }}</td>
+                    <td>{{ max_total }}</td>
+                    <td>{{ score_rate }}%</td>
+                    <td>{{ "%.1f"|format(class_averages.total_avg_rate) }}%</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+        {% if class_averages %}
+        <p style="color: #666; font-size: 0.9em; margin-top: 10px;">
+            <strong>说明：</strong>班级平均得分率基于 {{ class_averages.valid_students }} 名有效学生计算
+        </p>
+        {% endif %}
+    </div>
+    
+    {% if comment %}
+    <div class="comment-section">
+        <h3>评语</h3>
+        <div>{{ comment | replace("\n", "<br>") | safe }}</div>
+    </div>
+    {% endif %}
+        
+    <div class="footer">
+        <div style="margin-top:10px; color:#444; font-size:1em;">
+            {{ sender_name or '助教' }}<br>
+            {{ authority or '东南大学' }}<br>
+            {% if custom_signature %}
+            <div style="margin-top:6px;">{{ custom_signature|safe }}</div>
+            {% endif %}
+        </div>
+        <hr style="margin:18px 0; border:none; border-top:1px dashed #bbb;">
+        <p>本邮件由作业批改系统自动发送</p>
+        <p>如有技术问题，请联系助教</p>
+        <p>以下为本次作业的附件（手机查看可能不太舒适，建议用电脑查看）</p>
+    </div>
+
+    {% if file_differences %}
+    <div style="margin-top: 30px;">
+        <h3 style="color: #6f42c1; border-bottom: 2px solid #6f42c1; padding-bottom: 8px;">
+            ✏️ 作业批改记录
+        </h3>
+        <div style="background-color: #f8f7ff; border: 1px solid #d4c5f9; border-radius: 6px; padding: 15px; margin-top: 15px;">
+            <p style="color: #666; font-size: 0.9em; margin-bottom: 15px;">
+                <strong>说明：</strong>以下显示了平台提交的原始作业与老师/助教批改后作业之间的差异。绿色背景表示新增内容，红色背景表示删除内容。
+            </p>
+            {{ file_differences | safe }}
+        </div>
+    </div>
+    {% endif %}
+    
+    {% if reference_answer %}
+    <div style="margin-top: 30px;">
+        <h3 style="color: #007acc; border-bottom: 2px solid #007acc; padding-bottom: 8px;">
+            📖 {{ homework_num }} 参考答案
+        </h3>
+        <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 15px; margin-top: 15px;">
+            <p style="color: #666; font-size: 0.9em; margin-bottom: 15px;">
+                <strong>说明：</strong>以下是本次作业的参考答案，供同学们学习参考。请仔细对照自己的答案，理解解题思路和知识点。
+            </p>
+            {{ reference_answer | safe }}
+        </div>
+    </div>
+    {% endif %}
+    
+    {% if ai_analysis %}
+    <div style="margin-top: 30px;">
+        <h3 style="color: #ff8c00; border-bottom: 2px solid #ff8c00; padding-bottom: 8px;">
+            🤖 AI个性化分析报告
+        </h3>
+        <div style="background-color: #fff8f0; border: 1px solid #ffd4a3; border-radius: 6px; padding: 15px; margin-top: 15px;">
+            <p style="color: #666; font-size: 0.9em; margin-bottom: 15px;">
+                <strong>说明：（该功能尚处于测试阶段）</strong>以下是基于AI分析生成的个人化学习建议，包含了对您本次作业的深入分析和改进建议。注意：AI生成的内容可能有误，请注意甄别，且AI给出的打分不作为实际打分参考。
+                例如，AI可能会指出“未提交两个数据交换的代码”，这个代码本来就不需要提交，因此是AI的错觉，请不要在意。
+            </p>
+            {{ ai_analysis | safe }}
+        </div>
+    </div>
+    {% endif %}
+    
+    {% if has_attachments %}
+    <div style="margin-top: 30px;">
+        <h3 style="color: #28a745; border-bottom: 2px solid #28a745; padding-bottom: 8px;">
+            📎 作业文件附件
+        </h3>
+        <div style="background-color: #f8fff9; border: 1px solid #c3e6cb; border-radius: 6px; padding: 15px; margin-top: 15px;">
+            <p style="color: #666; font-size: 0.9em; margin-bottom: 15px;">
+                <strong>说明：</strong>本邮件包含您提交的作业文件作为附件，请查收。这些文件是经过老师或助教批改之后的作业。
+            </p>
+            <p style="color: #28a745; font-weight: bold;">
+                📁 您的作业文件已作为附件发送，请在邮件中查看下载。
+            </p>
+        </div>
+    </div>
+    {% endif %}
+
+
+</body>
+</html>
