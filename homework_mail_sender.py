@@ -1,8 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-学生作业邮件发送脚本
-功能：基于作业批改结果向学生发送邮件反馈
+学生作业批量邮件发送脚本
+
+整体功能：
+- 读取学生名单（含邮箱）、批改结果及 AI 分析报告、参考答案等信息。
+- 使用 Jinja2 邮件模板为每位学生生成个性化反馈邮件（包含分数、评语、代码差异等）。
+- 通过 SMTP 批量发送邮件，可选择测试模式（只生成不发送 / 发送到测试邮箱）。
+
+使用方法：
+    # 实际发送（请谨慎使用）
+    python homework_mail_sender.py Proj06
+
+    # 测试模式（不真正群发，或仅发给测试地址，具体以脚本参数为准）
+    python homework_mail_sender.py Proj06 --test
+
+其中：
+- Proj06 为作业代号，对应本次要发送反馈的作业。
+- 运行前请在配置中正确设置发件人邮箱、SMTP 服务器信息，并准备好对应作业的参考答案和分析报告。
 """
 
 import pandas as pd
@@ -30,9 +45,9 @@ class EmailSettings:
     def __init__(self):
         self.SMTP_HOST = "smtp.qq.com"
         self.SMTP_PORT = 465
-        self.SMTP_USER = "571775207@qq.com"  # 请填入您的QQ邮箱
-        self.SMTP_PASSWORD = "zbxrxvhbdlatbbib"  # 请填入授权码
-        self.SENDER_NAME = "计算思维与程序实践I-助教-包际融"  # 发件人名称
+        self.SMTP_USER = "123456789@qq.com"  # 请填入您的QQ邮箱
+        self.SMTP_PASSWORD = "abcdefg"  # 请填入授权码
+        self.SENDER_NAME = "计算思维与程序实践I-助教-xxx"  # 发件人名称
 
 
 class HomeworkEmailSender:
@@ -1242,9 +1257,9 @@ def send_homework_emails(homework_num, preview_mode=False, send_to_self=False, i
             score_rate=f"{score_rate:.1f}",
             scores=score_info['scores'],
             comment=score_info['comment'],
-            sender_name="包际融",
+            sender_name="助教",
             authority="东南大学吴健雄学院",
-            custom_signature="祝调休快乐😒😒😒",
+            custom_signature="最后一次作业！感谢大家一学期的配合！！祝大家期末愉快！！！（泪目）",
             reference_answer=reference_html,  # 添加参考答案
             homework_num=homework_num,  # 添加作业编号
             class_averages=class_averages,  # 添加班级平均分数据

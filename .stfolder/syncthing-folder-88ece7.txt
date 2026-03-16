@@ -1,0 +1,5 @@
+# This directory is a Syncthing folder marker.
+# Do not delete.
+
+folderID: 9utva-mpntb
+created: 2025-11-03T14:13:21+08:00

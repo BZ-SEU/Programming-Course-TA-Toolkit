@@ -3,12 +3,12 @@
 const double PI = std::acos(-1);
 using namespace std;
 int main() {
-	cout << "ÊäÈëÒ»¸öÖ±½Ç×ø±ê(x,y)(ÊäÈëx y)";
+	cout << "è¾“å…¥ä¸€ä¸ªç›´è§’åæ ‡(x,y)(è¾“å…¥x y)";
 	double x, y;
 	cin >> x >> y;
 	double r = sqrt(x * x + y * y);
 	double theta = atan2( y, x);
-	cout << "Ö±½Ç×ø±ê£¨" << x << ", " << y << ")--->" << "¼«×ø±ê£¨" << r;
+	cout << "ç›´è§’åæ ‡ï¼ˆ" << x << ", " << y << ")--->" << "æžåæ ‡ï¼ˆ" << r;
 	if (x > 0 && y > 0) {
 		cout << ", " << theta * 180 / PI << ") @ " << "First quadrant\n";
 	}

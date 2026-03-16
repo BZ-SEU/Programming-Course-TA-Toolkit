@@ -7,7 +7,7 @@ bool approximatelyEqual(double a, double b, double epsilon = 0.1) {
 int main() {
 	using namespace std;
 	double x, y;
-	cout << "输入 x,y：";
+	cout << "请输入直角坐标 x,y";
 	cin >> x >> y;
 	double r = sqrt(x * x + y * y);
 	double theta = atan2(y, x)*180.0f/3.14f;
@@ -33,6 +33,6 @@ int main() {
 	else {
 		quadrant = "Second quadrant";
 	}
-	cout << "极坐标（" << r << "," << theta << "）\t" << "@" << quadrant;
+	cout << "极坐标为（" << r << "," << theta << "\t" << "@" << quadrant;
 	return 0;
 }

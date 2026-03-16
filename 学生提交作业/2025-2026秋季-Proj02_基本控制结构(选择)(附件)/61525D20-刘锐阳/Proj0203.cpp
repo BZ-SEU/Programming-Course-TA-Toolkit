@@ -11,7 +11,7 @@ string formatnumber(int num) {
 int main() {
 	float num1, num2;
 	char op;
-	cout << "ÊäÈë²Ù×÷Êı1£¬ÔËËã·û£¬²Ù×÷Êı2:" << endl;
+	cout << "è¾“å…¥æ“ä½œæ•°1ï¼Œè¿ç®—ç¬¦ï¼Œæ“ä½œæ•°2:" << endl;
 	cin >> num1 >> op >> num2;
 	int result;
 	switch (op) {
@@ -26,12 +26,12 @@ int main() {
 		break;
 	case'/':
 		if (num2 == 0) {
-			cout << "³ıÊı²»ÄÜÎªÁã!" << endl;
+			cout << "é™¤æ•°ä¸èƒ½ä¸ºé›¶!" << endl; //é™¤æ•°ä¸ºé›¶æ—¶å°±ä¸è¦è¾“å‡ºç»“æœäº†
 		}
 		result = num1 / num2;
 		break;
 	default:
-		cout << "ÔËËã·ûÎŞĞ§" << endl;
+		cout << "è¿ç®—ç¬¦æ— æ•ˆ" << endl;
 	}
 
 	cout << formatnumber(num1) << op << formatnumber(num2) << "=" << result << endl;

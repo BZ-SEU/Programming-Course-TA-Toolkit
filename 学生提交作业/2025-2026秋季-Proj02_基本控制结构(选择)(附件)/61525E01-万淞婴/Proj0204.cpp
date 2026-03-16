@@ -35,6 +35,7 @@ string G(int num2) {
 		return to_string(num2 %13 + 1);
 	}
 }
+// 这边定义了函数，非常好。但是可以尝试给函数取一些比较有意义的名字，比如getSuit和getRank，这样代码的可读性会更好一些。
 
 int main() {
 	int seed, cardnum;

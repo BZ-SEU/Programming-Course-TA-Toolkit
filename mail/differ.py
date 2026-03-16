@@ -1,3 +1,20 @@
+"""
+作业代码差异比对模块
+
+整体功能：
+- 对比两个目录（例如“学生代码”和“参考答案”），找出文件级别与行级别的差异。
+- 基于 difflib、chardet 等库，自动处理不同编码，并生成适合嵌入邮件/报告的差异结果。
+- 为邮件内容中的“代码对比”或“改动标记”提供底层支持。
+
+使用方法（示意）：
+    from pathlib import Path
+    from mail.differ import get_different_pairs, get_all_differences
+
+    source = Path("学生代码目录")
+    base = Path("参考答案目录")
+    pairs = get_different_pairs(source, base)
+    diffs = get_all_differences(source, base)
+"""
 import difflib
 import filecmp
 from collections.abc import Iterable

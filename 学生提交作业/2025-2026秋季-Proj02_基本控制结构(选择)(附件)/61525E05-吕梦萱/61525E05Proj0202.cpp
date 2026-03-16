@@ -1,4 +1,4 @@
-//Ö±½Ç×ø±êµ½¼«×ø±êµÄ×ª»»
+//ç›´è§’åæ ‡åˆ°æåæ ‡çš„è½¬æ¢
 #include <iostream> 
 using namespace std;
 #include<cmath>
@@ -6,20 +6,20 @@ using namespace std;
 double Pi = 3.1415926;
 
 int main() {
-	cout << "ÊäÈëÖ±½Ç×ø±ê£º";
+	cout << "è¾“å…¥ç›´è§’åæ ‡ï¼š";
 	double a = 0, b = 0, r = 0, t = 0, theta = 0;
 	string position = "0";
 	cin >> a >> b;
 	r = sqrt(a * a + b * b);
 	t = atan2(b, a) * 180 / Pi;
-	//Ê¹theta·¶Î§ÔÚ0-360
+	//ä½¿thetaèŒƒå›´åœ¨0-360
 	if (t < 0) {
 		theta = t + 360;
 	}
 	else {
 		theta = t;
 	}
-	//¸ø³ö¸ÃµãÔÚÖ±½Ç×ø±êÏµÖĞµÄÎ»ÖÃĞÅÏ¢
+	//ç»™å‡ºè¯¥ç‚¹åœ¨ç›´è§’åæ ‡ç³»ä¸­çš„ä½ç½®ä¿¡æ¯
 	if (a == 0 and b == 0) {
 		position = "origin";
 	}

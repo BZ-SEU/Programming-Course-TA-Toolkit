@@ -1,3 +1,23 @@
+"""
+邮件内容生成与发送高级封装模块
+
+整体功能：
+- 组合学生信息、批改结果、参考答案与差异比对结果，渲染为最终的 HTML 邮件内容。
+- 使用 Jinja2 模板和 premailer 将 CSS 内联化，确保不同邮件客户端中的显示效果一致。
+- 调用 mail.emailer 中的 Emailer 完成邮件发送，同时在终端中用 rich 友好展示发送进度和日志。
+
+使用方法（通常在上层脚本中调用）：
+    from mail.mail import send_emails
+
+    send_emails(
+        project=...,
+        student_df=...,
+        base_solution_dir=...,
+        student_code_dir=...,
+    )
+
+一般不单独直接运行此模块，而是由 homework_mail_sender.py 调用。
+"""
 import html
 from pathlib import Path
 

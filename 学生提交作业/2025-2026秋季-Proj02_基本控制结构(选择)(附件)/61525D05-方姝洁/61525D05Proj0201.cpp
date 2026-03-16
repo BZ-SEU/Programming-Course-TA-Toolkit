@@ -1,4 +1,4 @@
-//±È½ÏÈı¸öÕûÊıµÄÏàµÈÇé¿ö
+//æ¯”è¾ƒä¸‰ä¸ªæ•´æ•°çš„ç›¸ç­‰æƒ…å†µ
 
 #include<iostream>
 #include<cstring>
@@ -7,15 +7,15 @@ using namespace std;
 
 int main() {
 	int a, b, c;
-	cout << "Please input the numbers:" << endl;
+	cout << "Please input the numbers:" << endl; // æ€ä¹ˆä¸­è‹±æ–‡æ··æ‚
 	cin >> a >> b >> c;
 	if (a==b) {
-		if (a==c) cout << "ÈıÊıÏàµÈ" << endl;
-		else cout << "1,2ÏàµÈ" << endl;
+		if (a==c) cout << "ä¸‰æ•°ç›¸ç­‰" << endl;
+		else cout << "1,2ç›¸ç­‰" << endl;
 	}
-	else if (a==c) cout << "1,3ÏàµÈ" << endl;
-		else if (b==c) cout << "2,3ÏàµÈ" << endl;
-		else cout << "¶¼²»ÏàµÈ" << endl;
+	else if (a==c) cout << "1,3ç›¸ç­‰" << endl;
+		else if (b==c) cout << "2,3ç›¸ç­‰" << endl;
+		else cout << "éƒ½ä¸ç›¸ç­‰" << endl;
 	return 0;
 }
 

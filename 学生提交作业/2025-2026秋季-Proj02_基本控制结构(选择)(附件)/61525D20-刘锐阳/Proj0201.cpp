@@ -11,11 +11,11 @@ int main() {
 		count = count + 1;
 	else count = count;
 	if (count == 0)
-		cout << "Èı¸öÕûÊı¶¼²»ÏàµÈ" << endl;
+		cout << "ä¸‰ä¸ªæ•´æ•°éƒ½ä¸ç›¸ç­‰" << endl;
 	if (count == 1)
-		cout << "Èı¸öÕûÊıµÄÆäÖĞÁ½¸öÏàµÈ" << endl;
+		cout << "ä¸‰ä¸ªæ•´æ•°çš„å…¶ä¸­ä¸¤ä¸ªç›¸ç­‰" << endl;
 	if (count == 2)
-		cout << "Èı¸öÕûÊı¶¼ÏàµÈ" << endl;
+		cout << "ä¸‰ä¸ªæ•´æ•°éƒ½ç›¸ç­‰" << endl;
 
 	return 0;
 }

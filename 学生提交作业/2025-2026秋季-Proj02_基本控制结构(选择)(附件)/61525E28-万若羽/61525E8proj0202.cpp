@@ -4,45 +4,45 @@ using namespace std;
 int main() {
 	const double pi = acos(-1);
 	double x, y, r, theta;
-    cout <<"ÊäÈëÖ±½Ç×ø±êx,y:";
+    cout <<"è¾“å…¥ç›´è§’åæ ‡x,y:";
 	cin >> x >> y;
 	r = sqrt(x * x + y * y);
 	if (x == 0) {
 		if (y > 0) {
 			theta = pi / 2;
-			cout << "(" << r << "," << theta << ")" << "Î»ÓÚyÖá";
+			cout << "(" << r << "," << theta << ")" << "ä½äºŽyè½´";
 		}
 		else if (y == 0) {
-			cout << "r=" << r << "thetaÈ¡ÈÎÒâ½Ç" << "Î»ÓÚÔ­µã";
+			cout << "r=" << r << "thetaå–ä»»æ„è§’" << "ä½äºŽåŽŸç‚¹";
 		}
 		else theta = -3 * pi / 2;
-		cout << "(" << "r" << "," << theta << ")" << "Î»ÓÚyÖá";
+		cout << "(" << "r" << "," << theta << ")" << "ä½äºŽyè½´";
 	}
     if (x > 0) {
 		if (y > 0) {
 			theta = atan(x / y);
-			cout << "(" << r << "," << theta << ")" << " Î»ÓÚµÚÒ»ÏóÏÞ";
+			cout << "(" << r << "," << theta << ")" << " ä½äºŽç¬¬ä¸€è±¡é™";
 		}
 		if (y == 0) {
-			cout << "(" << r << "," << 0 << ")" << "Î»ÓÚxÖá";
+			cout << "(" << r << "," << 0 << ")" << "ä½äºŽxè½´";
 		}
 		if(y<0){
 			theta = 2 * pi - atan(-x / y);
-		    cout << "(" << r << "," << theta << ")" << "Î»ÓÚµÚËÄÏóÏÞ";
+		    cout << "(" << r << "," << theta << ")" << "ä½äºŽç¬¬å››è±¡é™";
 		}
 	}
 	if(x<0){
 		if (y > 0) {
 			theta = pi - atan(-x / y);
-			cout << "(" << r << "," << theta << ")" << "Î»ÓÚµÚ¶þÏóÏÞ";
+			cout << "(" << r << "," << theta << ")" << "ä½äºŽç¬¬äºŒè±¡é™";
 		}
 		if (y ==0) {
 			theta = pi;
-			cout << "(" << r << "," << theta << ")" << "Î»ÓÚxÖá";
+			cout << "(" << r << "," << theta << ")" << "ä½äºŽxè½´";
 		}
 		if (y < 0){
 			theta = pi + atan(x / y);
-			cout << "(" << r << "," << theta << ")" << "Î»ÓÚµÚÈýÏóÏÞ";
+			cout << "(" << r << "," << theta << ")" << "ä½äºŽç¬¬ä¸‰è±¡é™";
 	    }
 	}
 }

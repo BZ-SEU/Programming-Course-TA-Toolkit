@@ -1,0 +1,15 @@
+int cnt=0//jishuqi
+int min1=0,min2=0;
+do{
+    输出"Enter an integer<=0,use 1 to stop:"
+    imput s
+    if s<=min1
+    then min2=min1,min1=s
+    else if s<min2
+    then min2=s;
+    if s<=0
+    then cnt++
+}while(imput不是1)
+//用了循环结构，选这个是因为先输入再判断
+输出output min1,min2
+

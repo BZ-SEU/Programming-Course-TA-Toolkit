@@ -1,4 +1,4 @@
-//Ö±½Ç×ø±ê×ª»»¼«×ø±ê
+//ç›´è§’åæ ‡è½¬æ¢æåæ ‡
 
 #include<iostream>
 #include<cmath>
@@ -6,8 +6,8 @@ using namespace std;
 
 int main() {
 	double x, y,pai,r,theta;
-	pai =acos( - 1);
-	cout << "Ö±½Ç×ø±ê£º" << endl;
+	pai =acos( - 1); //Ï€çš„å€¼ï¼Œè‹±æ–‡PI
+	cout << "ç›´è§’åæ ‡ï¼š" << endl;
 	cin >> x >> y;
 	r=sqrt(x*x+y*y);
 	if (x == 0) {
@@ -38,5 +38,5 @@ int main() {
 			theta = -1 * pai + alpha;
 		}
 	}
-	cout << "¼«×ø±ê£º (" << r << "," << theta << ")" << endl;
+	cout << "æåæ ‡ï¼š (" << r << "," << theta << ")" << endl;
 }

@@ -5,16 +5,16 @@ int main()
 {
 	double a = 0, b = 0,r=0;
 	char op;
-	cout << "ÇëÊäÈëËãÊ½£º";
+	cout << "è¯·è¾“å…¥ç®—å¼ï¼š";
 	cin >> a >> op>>b;
 	if (op == '/' && b == 0)
-		cout << "³ýÊý²»ÄÜÎª0" << endl;
+		cout << "é™¤æ•°ä¸èƒ½ä¸º0" << endl;
 	switch (op) {
 	case'+':r = a + b; break;
 	case'-':r = a - b; break;
 	case'*':r = a * b; break;
 	case'/':r = a / b; break;
-	default:cout << op << "ÊÇÎÞÐ§ÔËËã·û";
+	default:cout << op << "æ˜¯æ— æ•ˆè¿ç®—ç¬¦";
 	}
 	if (a < 0 && b>0&&r>0 )
 		cout << "(" << a << ")" << op << b << "=" << r << endl;

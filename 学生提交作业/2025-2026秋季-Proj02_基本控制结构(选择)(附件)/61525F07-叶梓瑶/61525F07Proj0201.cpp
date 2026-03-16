@@ -1,24 +1,24 @@
-//±È½ÏÈı¸öÕûÊıµÄÏàµÈÇé¿ö
+//æ¯”è¾ƒä¸‰ä¸ªæ•´æ•°çš„ç›¸ç­‰æƒ…å†µ
 #include<iostream>
 using namespace std;
 int main()
 {
 	int num_1, num_2, num_3 ;
-	cout << "ÇëÊäÈëÈı¸öÕûÊı£º";
+	cout << "è¯·è¾“å…¥ä¸‰ä¸ªæ•´æ•°ï¼š";
 	cin >> num_1 >> num_2 >> num_3;
 	if (num_1 == num_2)
 	{
 		if (num_2 == num_3)
-			cout << "Èı¸öÊıÏàµÈ";
+			cout << "ä¸‰ä¸ªæ•°ç›¸ç­‰";
 		else
-			cout << "num_1 ºÍ num_2 ÏàµÈ ";
+			cout << "num_1 å’Œ num_2 ç›¸ç­‰ ";
 	}
 	else
 	{
 		if (num_2 == num_3)
-			cout << "num_2 ºÍ num_3 ÏàµÈ";
+			cout << "num_2 å’Œ num_3 ç›¸ç­‰";
 		else
-			cout << "Èı¸öÊı²»ÏàµÈ ";
+			cout << "ä¸‰ä¸ªæ•°ä¸ç›¸ç­‰ ";
 	}
 	return 0;
 }

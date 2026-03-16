@@ -1,23 +1,23 @@
-//ÊµÏÖÈı¸öÕûÊıµÄ±È½Ï²¢ÇÒÊä³ö±È½ÏµÄ½á¹û
+//å®ç°ä¸‰ä¸ªæ•´æ•°çš„æ¯”è¾ƒå¹¶ä¸”è¾“å‡ºæ¯”è¾ƒçš„ç»“æœ
 #include<iostream>
 #include<cmath>
 using namespace std;
 int main() {
 	int num1, num2, num3;
-	cout << "ÇëÊäÈëÈı¸öÕûÊı:";
+	cout << "è¯·è¾“å…¥ä¸‰ä¸ªæ•´æ•°:";
 	cin >> num1 >> num2 >> num3;
 	if (num1 == num2 && num1 == num3) {
-		cout << "Èı¸öÊı¾İ¶¼ÏàµÈ";
+		cout << "ä¸‰ä¸ªæ•°æ®éƒ½ç›¸ç­‰";
 	}
 	else if (num1 == num2, num1 != num3) {
-		cout << "1,2ÏàµÈ";
+		cout << "1,2ç›¸ç­‰";
 	}
 	else if (num1 == num3, num1 != num2) {
-		cout << "1,3ÏàµÈ";
+		cout << "1,3ç›¸ç­‰";
 	}
 	else if (num2 == num3, num1 != num3) {
-		cout << "2,3ÏàµÈ";
+		cout << "2,3ç›¸ç­‰";
 	}
-	else cout << "Èı¸öÊı¾İ¶¼²»ÏàµÈ" << endl;
+	else cout << "ä¸‰ä¸ªæ•°æ®éƒ½ä¸ç›¸ç­‰" << endl;
 	return 0;
 }

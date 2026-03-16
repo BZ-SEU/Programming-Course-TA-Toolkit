@@ -1,3 +1,22 @@
+"""
+SMTP 邮件发送封装模块
+
+整体功能：
+- 使用 pydantic-settings 读取 SMTP 配置（服务器地址、端口、账号、授权码等）。
+- 基于 SMTP_SSL 封装发送邮件的逻辑，负责建立连接、构造 MIME 消息、设置发件人与收件人等。
+- 为上层脚本提供简单的 Emailer 类接口：只需传入主题、正文和附件，即可完成发送。
+
+使用方法（示意）：
+    from mail.emailer import Emailer, settings
+
+    emailer = Emailer(settings)
+    emailer.send_mail(
+        to_addrs=[...],
+        subject="作业反馈",
+        html_body="<p>同学你好...</p>",
+        attachments=[...],
+    )
+"""
 from collections.abc import Iterable
 from email.header import Header
 from email.mime.multipart import MIMEMultipart

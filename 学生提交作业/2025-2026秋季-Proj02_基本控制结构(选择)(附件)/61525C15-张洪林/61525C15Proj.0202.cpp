@@ -1,14 +1,16 @@
 #include<iostream>
+#include<cmath> // åŒ…å«cmathå¤´æ–‡ä»¶ä»¥ä½¿ç”¨æ•°å­¦å‡½æ•°sqrtå’Œatan2
+#include<iomanip> // åŒ…å«iomanipå¤´æ–‡ä»¶ä»¥ä½¿ç”¨setprecision
 using namespace std;
 int main(){
     double x, y;
-    cout << "ÇëÊäÈëÖ±½Ç×ø±ê(x, y)£º";
+    cout << "è¯·è¾“å…¥ç›´è§’åæ ‡(x, y)ï¼š";
     cin >> x >> y;
-    int PI = 3.1415926;
+    double PI = 3.1415926; // æ³¨æ„æ•°æ®ç±»å‹
 
-    // ¼ÆËã¼«¾¶ r
+    // è®¡ç®—æå¾„ r
     double r = sqrt(x * x + y * y);
-    // ¼ÆËã¼«½Ç theta
+    // è®¡ç®—æè§’ theta
     double theta;
 
     if (x == 0 && y == 0) {
@@ -21,13 +23,13 @@ int main(){
         theta = (x > 0) ? 0.0 : 180.0;
     }
     else {
-        theta = atan2(y, x) * 180 / PI; // »¡¶È×ª½Ç¶È
+        theta = atan2(y, x) * 180 / PI; // å¼§åº¦è½¬è§’åº¦
         if (theta < 0) {
             theta += 360;
         }
     }
 
-    // ÅĞ¶ÏÎ»ÖÃ
+    // åˆ¤æ–­ä½ç½®
     string position;
     if (x == 0 && y == 0) {
         position = "Origin";
@@ -51,9 +53,10 @@ int main(){
         position = "Fourth quadrant";
     }
 
-    // Êä³ö½á¹û£¨Óë°¸Àı¸ñÊ½¶ÔÆë£¬±£Áô3Î»Ğ¡Êı£©
-    cout << "¼«×ø±ê£¨" << fixed << r << ", "
-        << fixed  << theta << "£©@ " << position << endl;
+    // è¾“å‡ºç»“æœï¼ˆä¸æ¡ˆä¾‹æ ¼å¼å¯¹é½ï¼Œä¿ç•™3ä½å°æ•°ï¼‰
+    // ä½ çš„è¾“å‡ºç»“æœå¹¶ä¸æ˜¯3ä½å°æ•°ï¼Œæˆ‘å¸®ä½ åŠ ä¸Šäº†setprecision
+    cout << "æåæ ‡ï¼ˆ" << fixed << setprecision(3) << r << ", "
+        << fixed << setprecision(3) << theta << "ï¼‰@ " << position << endl;
 
     return 0;
 }

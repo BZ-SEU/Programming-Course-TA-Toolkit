@@ -3,10 +3,10 @@ using namespace std;
 int main(){
 	int num1, num2;
 	char op;
-	cout << "ÊäÈëÔËËãÊı×ÖÒÔ¼°ÔËËã·û";
+	cout << "è¾“å…¥è¿ç®—æ•°å­—ä»¥åŠè¿ç®—ç¬¦";
 	cin >> num1 >> op >> num2;
 	int result;
-	//cout << "µÃÊı" << result;
+	//cout << "å¾—æ•°" << result;
 	switch (op) {
 		case'+':
 			result = num1 + num2;break;
@@ -15,9 +15,9 @@ int main(){
 		case'*':
 			result = num1 * num2;;break;
 		case'/':
-			if (num2 == 0) { cout << "³ıÊı²»Îª0" << false << endl;return 1; }
+			if (num2 == 0) { cout << "é™¤æ•°ä¸ä¸º0" << false << endl;return 1; }
 			else { result = num1 / num2; }break;
 	}
-	cout << "µÃÊı" << result;
+	cout << "å¾—æ•°" << result;
 	return 0;
 }

@@ -4,51 +4,51 @@ using namespace std;
 int main() {
 	double x, y, theta;
 	const double pi = acos(-1);
-	cout << "ÇëÊäÈëµãµÄºá×ø±êºÍ×İ×ø±êx,y" << endl;
+	cout << "è¯·è¾“å…¥ç‚¹çš„æ¨ªåæ ‡å’Œçºµåæ ‡x,y" << endl;
 	cin >> x >> y;
 	double z = x * x + y * y;
 	double r = sqrt(double(z));
 	if (x == 0 && y == 0) {
 		theta = 0;
-		cout << "Ö±½Ç×ø±ê(0,0)---->¼«×ø±ê(0,0)@Origin" << endl;
+		cout << "ç›´è§’åæ ‡(0,0)---->æåæ ‡(0,0)@Origin" << endl;
 
 	}
 	if (x == 0 && y != 0) {
 		if (y > 0) {
 			theta = 90;
-			cout << "Ö±½Ç×ø±ê(" << x << "," << y << ")---->¼«×ø±ê(" << y << "," << theta << ")@Y axis" << endl;
+			cout << "ç›´è§’åæ ‡(" << x << "," << y << ")---->æåæ ‡(" << y << "," << theta << ")@Y axis" << endl;
 
 		}
 		if (y < 0) {
 			theta = 270;
-			cout << "Ö±½Ç×ø±ê(" << x << "," << y << ")---->¼«×ø±ê(" << -y << "," << theta << ")@Y axis" << endl;
+			cout << "ç›´è§’åæ ‡(" << x << "," << y << ")---->æåæ ‡(" << -y << "," << theta << ")@Y axis" << endl;
 		}
 	}
 	if (x != 0 && y == 0) {
 		if (x > 0) {
 			theta = 0;
-			cout << "Ö±½Ç×ø±ê(" << x << "," << y << ")---->¼«×ø±ê(" << x << ",0)@Y axis" << endl;
+			cout << "ç›´è§’åæ ‡(" << x << "," << y << ")---->æåæ ‡(" << x << ",0)@Y axis" << endl;
 		}
 		if (x < 0) {
 			theta = 180;
-			cout << "Ö±½Ç×ø±ê(" << x << "," << y << ")---->¼«×ø±ê(" << -x << ",180)@Y axis" << endl;
+			cout << "ç›´è§’åæ ‡(" << x << "," << y << ")---->æåæ ‡(" << -x << ",180)@Y axis" << endl;
 		}
 	}
 	if (x > 0 && y > 0) {
 		theta = atan(double(y / x)) * 180 / pi;
-		cout << "Ö±½Ç×ø±ê(" << x << "," << y << ")---->¼«×ø±ê(" << r << "," << theta << ")@ First quadrant" << endl;
+		cout << "ç›´è§’åæ ‡(" << x << "," << y << ")---->æåæ ‡(" << r << "," << theta << ")@ First quadrant" << endl;
 	}
 	if (x > 0 && y < 0) {
 		theta = 360 - atan(double(-y / x)) * 180 / pi;
-		cout << "Ö±½Ç×ø±ê(" << x << "," << y << ")---->¼«×ø±ê(" << r << "," << theta << ")@ Fourth quadrant" << endl;
+		cout << "ç›´è§’åæ ‡(" << x << "," << y << ")---->æåæ ‡(" << r << "," << theta << ")@ Fourth quadrant" << endl;
 	}
 	if (x < 0 && y>0) {
 		theta = 180 - atan(double(-y / x)) * 180 / pi;
-		cout << "Ö±½Ç×ø±ê(" << x << "," << y << ")---->¼«×ø±ê(" << r << "," << theta << ")@ Second quadrant" << endl;
+		cout << "ç›´è§’åæ ‡(" << x << "," << y << ")---->æåæ ‡(" << r << "," << theta << ")@ Second quadrant" << endl;
 	}
 	if (x < 0 && y < 0) {
 		theta = 180 + atan(double(y / x)) * 180 / pi;
-		cout << "Ö±½Ç×ø±ê(" << x << "," << y << ")---->¼«×ø±ê(" << r << "," << theta << ")@ Second quadrant" << endl;
+		cout << "ç›´è§’åæ ‡(" << x << "," << y << ")---->æåæ ‡(" << r << "," << theta << ")@ Second quadrant" << endl;
 	}
 
 

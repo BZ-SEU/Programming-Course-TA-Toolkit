@@ -5,7 +5,7 @@ using namespace std;
 
 int main() {
 	double x, y;
-	cout << "ÇëÊäÈëÖ±½Ç×ø±ê(x, y)£º";
+	cout << "è¯·è¾“å…¥ç›´è§’åæ ‡(x, y)ï¼š";
 	cin >> x >> y;
 	double r = sqrt(x * x + y * y);
 	double theta_rad = atan2(y, x);
@@ -14,32 +14,32 @@ int main() {
 		theta += 360;
 	}
 
-	// ÅĞ¶ÏÎ»ÖÃ
+	// åˆ¤æ–­ä½ç½®
 	string position;
 	if (x == 0 && y == 0) {
-		position = "Ô­µã";
+		position = "åŸç‚¹";
 	}
 	else if (x == 0) {
-		position = "YÖá";
+		position = "Yè½´";
 	}
 	else if (y == 0) {
-		position = "XÖá";
+		position = "Xè½´";
 	}
 	else if (x > 0 && y > 0) {
-		position = "µÚÒ»ÏóÏŞ";
+		position = "ç¬¬ä¸€è±¡é™";
 	}
 	else if (x < 0 && y > 0) {
-		position = "µÚ¶şÏóÏŞ";
+		position = "ç¬¬äºŒè±¡é™";
 	}
 	else if (x < 0 && y < 0) {
-		position = "µÚÈıÏóÏŞ";
+		position = "ç¬¬ä¸‰è±¡é™";
 	}
 	else {
-		position = "µÚËÄÏóÏŞ";
+		position = "ç¬¬å››è±¡é™";
 	}
 
-	// Êä³ö½á¹û£¨±£ÁôÈıÎ»Ğ¡Êı£©
-	cout << "¼«×ø±ê£º(" << r << ", " << theta << ") " << position << endl;
+	// è¾“å‡ºç»“æœï¼ˆä¿ç•™ä¸‰ä½å°æ•°ï¼‰
+	cout << "æåæ ‡ï¼š(" << r << ", " << theta << ") " << position << endl;
 
 	return 0;
 }

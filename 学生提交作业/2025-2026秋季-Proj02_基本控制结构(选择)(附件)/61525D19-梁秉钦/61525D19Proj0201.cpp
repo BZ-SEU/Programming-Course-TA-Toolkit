@@ -2,22 +2,22 @@
 using namespace std;
 int main() {
     int a, b, c;
-    cout << "ÇëÊäÈëÈı¸öÊı" << endl;
+    cout << "è¯·è¾“å…¥ä¸‰ä¸ªæ•°" << endl;
     cin >> a >> b >> c;
     if (a == b and b == c) {
-        cout << "Èı¸öÊıÏàµÈ" << endl;
+        cout << "ä¸‰ä¸ªæ•°ç›¸ç­‰" << endl;
     }
     else if (a == b and b != c) {
-        cout << "µÚÒ»¶ş¸öÊıÏàµÈ" << endl;
+        cout << "ç¬¬ä¸€äºŒä¸ªæ•°ç›¸ç­‰" << endl;
     }
     else if (a != b and b == c) {
-        cout << "µÚ¶şÈı¸öÊıÏàµÈ" << endl;
+        cout << "ç¬¬äºŒä¸‰ä¸ªæ•°ç›¸ç­‰" << endl;
     }
-    else if (a != b and b == c) {
-        cout << "µÚÒ»Èı¸öÊıÏàµÈ" << endl;
+    else if (a != b and a == c) { // å†™é”™äº†ï¼Œå¯¼è‡´ç»“æœå‡ºé”™
+        cout << "ç¬¬ä¸€ä¸‰ä¸ªæ•°ç›¸ç­‰" << endl;
     }
     else {
-        cout << "Èı¸öÊı¶¼²»ÏàµÈ" << endl;
+        cout << "ä¸‰ä¸ªæ•°éƒ½ä¸ç›¸ç­‰" << endl;
     }
     return 0;
 }

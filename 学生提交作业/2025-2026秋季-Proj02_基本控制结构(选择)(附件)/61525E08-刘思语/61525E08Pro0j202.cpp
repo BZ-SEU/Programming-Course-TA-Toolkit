@@ -5,9 +5,9 @@ double Pi = 3.1415926;
 int main()
 {
 	double a = 0, b = 0, r = 0, t = 0;
-	cout << "ÇëÊäÈëx×ø±ê£º";
+	cout << "è¯·è¾“å…¥xåæ ‡ï¼š";
 	cin >>a ;
-	cout << "ÇëÊäÈëy×ø±ê£º";
+	cout << "è¯·è¾“å…¥yåæ ‡ï¼š";
 	cin >> b;
 	r = sqrt (a * a + b * b);
 	t = atan2( b, a)*180/Pi;

@@ -43,7 +43,7 @@ int main() {
 		break;
 	case '/':
 		if (b == 0) {
-			cout << "³ıÊı²»ÄÜÎª0" << endl;
+			cout << "é™¤æ•°ä¸èƒ½ä¸º0" << endl;
 		}
 		else {
 			d = a / b;
